@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Multi-Asset Watchlist &amp; Macro RSS Feeds (Vietnam Equities, Funds &amp; Crypto)</title>
+  </head>
+  <body>
+    <outline text="Vietnam_Equities_and_Macro" title="Vietnam Equities &amp; Macro">
+      <outline type="rss" text="Vietstock - Chung khoan" title="Vietstock" xmlUrl="https://vietstock.vn/830/chung-khoan/co-phieu.rss" />
+      <outline type="rss" text="Vietstock - Vi mo &amp; Dau tu" title="Vietstock Macro" xmlUrl="https://vietstock.vn/761/kinh-te/vi-mo.rss" />
+      <outline type="rss" text="CafeF - Thi truong chung khoan" title="CafeF" xmlUrl="https://cafef.vn/thi-truong-chung-khoan.rss" />
+      <outline type="rss" text="CafeF - Doanh nghiep" title="CafeF Corporate" xmlUrl="https://cafef.vn/doanh-nghiep.rss" />
+      <outline type="rss" text="VnEconomy - Chung khoan" title="VnEconomy" xmlUrl="https://vneconomy.vn/chung-khoan.rss" />
+      <outline type="rss" text="Bao Dau Tu - FDI &amp; KCN" title="Bao Dau Tu" xmlUrl="https://baodautu.vn/dau-tu.rss" />
+    </outline>
+    <outline text="Crypto_and_DeFi" title="Crypto &amp; DeFi">
+      <outline type="rss" text="CoinDesk" title="CoinDesk" xmlUrl="https://www.coindesk.com/arc/outboundfeeds/rss/" />
+      <outline type="rss" text="The Block" title="The Block" xmlUrl="https://www.theblock.co/rss.xml" />
+      <outline type="rss" text="Cointelegraph" title="Cointelegraph" xmlUrl="https://cointelegraph.com/rss" />
+      <outline type="rss" text="Decrypt" title="Decrypt" xmlUrl="https://decrypt.co/feed" />
+    </outline>
+    <outline text="Global_Macro_and_Trade" title="Global Macro &amp; Trade">
+      <outline type="rss" text="CNBC Markets" title="CNBC" xmlUrl="https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&amp;id=15839069" />
+      <outline type="rss" text="Investing.com Macro &amp; Commodities" title="Investing.com" xmlUrl="https://www.investing.com/rss/news_25.rss" />
+    </outline>
+  </body>
+</opml>

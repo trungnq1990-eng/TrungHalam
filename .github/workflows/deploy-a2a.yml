@@ -1,0 +1,117 @@
+name: Build, Test & Deploy Secure A2A + Tier-0 Radar
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "config/**"
+      - "tests/**"
+      - "terraform/**"
+      - "Dockerfile"
+      - "requirements*.txt"
+      - "AGENTS.md"
+      - ".github/workflows/deploy-a2a.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  REGION: asia-southeast1
+  AR_REPO: a2a-agents
+  SERVICE_NAME: a2a-secure-analyst
+  RADAR_JOB_NAME: a2a-tier0-catalyst-radar
+
+jobs:
+  test-and-validate:
+    name: 1. Lint, Pytest & Terraform Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install uv & dependencies
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Run Ruff linter
+        run: ruff check src scripts tests
+
+      - name: Run Pytest (RBAC, Rate Limit, Model Armor, Supertake, Locked Prefix & Radar)
+        env:
+          MODEL_ARMOR_TEMPLATE_NAME: ""
+          JWT_ISSUER: "https://auth.example.com"
+          JWT_AUDIENCE: "a2a-secure-analyst"
+        run: pytest -v --tb=short
+
+      - name: Setup Terraform & Validate
+        if: hashFiles('terraform/*.tf') != ''
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform Format & Validate
+        if: hashFiles('terraform/*.tf') != ''
+        run: |
+          terraform -chdir=terraform fmt -check -recursive
+          terraform -chdir=terraform init -backend=false
+          terraform -chdir=terraform validate
+
+  deploy-cloud-run:
+    name: 2. Build Image & Deploy to Cloud Run
+    needs: test-and-validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud (WIF)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOY_SA }}
+
+      - name: Set up Cloud SDK & Docker auth
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Artifact Registry Docker auth
+        run: gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
+
+      - name: Build & Push Multi-Stage Non-Root Image
+        env:
+          IMAGE_TAG: ${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
+          IMAGE_LATEST: ${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:latest
+        run: |
+          docker build -t "$IMAGE_TAG" -t "$IMAGE_LATEST" .
+          docker push "$IMAGE_TAG"
+          docker push "$IMAGE_LATEST"
+
+      - name: Update Cloud Run A2A Service & Tier-0 Radar Job
+        env:
+          IMAGE_TAG: ${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
+        run: |
+          gcloud run services update ${{ env.SERVICE_NAME }} \
+            --region=${{ env.REGION }} \
+            --image="$IMAGE_TAG" \
+            --quiet
+
+          gcloud run jobs update ${{ env.RADAR_JOB_NAME }} \
+            --region=${{ env.REGION }} \
+            --image="$IMAGE_TAG" \
+            --quiet

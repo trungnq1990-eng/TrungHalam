@@ -1,0 +1,297 @@
+priority_tiers:
+  P0_CRITICAL_PASS_THROUGH: 80
+  P1_SECTOR_CATALYST: 55
+  P2_BACKGROUND_NOISE: 0
+
+freshness_decay:
+  within_6h_bonus: 10
+  within_12h_bonus: 5
+
+watchlist_buckets:
+  # ============================================================================
+  # KHỐI 1: 3 NHÓM CỐT LÕI (17 MÃ CK VN — LUÔN RENDER ĐẦY ĐỦ EXECUTIVE BLOCKS)
+  # ============================================================================
+  INDUSTRIAL_PARK_FDI:
+    description: "Khu công nghiệp & Cao su chuyển đổi (7 mã cốt lõi)"
+    base_weight: 45
+    entities:
+      - ticker: "SIP"
+        aliases: ["SIP", "Đầu tư Sài Gòn VRG", "Phước Đông"]
+      - ticker: "VRG"
+        aliases: ["VRG", "Phát triển Đô thị và Khu công nghiệp Cao su Việt Nam"]
+      - ticker: "VGC"
+        aliases: ["VGC", "Viglacera"]
+        cross_tags: ["GELEX_ECOSYSTEM"]
+      - ticker: "NTC"
+        aliases: ["NTC", "Khu công nghiệp Nam Tân Uyên", "NTU3"]
+      - ticker: "PHR"
+        aliases: ["PHR", "Cao su Phước Hòa"]
+      - ticker: "SZB"
+        aliases: ["SZB", "Sonadezi Long Bình"]
+      - ticker: "DPR"
+        aliases: ["DPR", "Cao su Đồng Phú"]
+    catalyst_boosts:
+      - keywords: ["GCNĐKĐT", "giấy chứng nhận đăng ký đầu tư", "bàn giao đất", "cho thuê đất KCN", "đền bù đất cao su", "chuyển đổi đất", "FDI", "cổ tức tiền mặt", "GDKHQ"]
+        bonus: 35
+        tag: "CONFIRMED_IP_CATALYST"
+    noise_penalties:
+      - keywords: ["khảo sát", "biên bản ghi nhớ", "MOU", "đề xuất nghiên cứu"]
+        penalty: -15
+        reason: "Tin MOU chỉ xếp vào pipeline, chưa phải backlog xác nhận"
+
+  AVIATION_AND_CARGO:
+    description: "Cargo thuần túy (SCS, NCT) & Hạ tầng/Hàng không (ACV, SGN, SAS, VJC, HVN)"
+    base_weight: 45
+    entities:
+      - ticker: "SCS"
+        aliases: ["SCS", "SCSC", "Dịch vụ Hàng hóa Sài Gòn"]
+        weight_override: 50
+      - ticker: "NCT"
+        aliases: ["NCT", "Dịch vụ Hàng hóa Nội Bài"]
+      - ticker: "ACV"
+        aliases: ["ACV", "Cảng hàng không Việt Nam", "Long Thành"]
+      - ticker: "SGN"
+        aliases: ["SGN", "Phục vụ Mặt đất Sài Gòn"]
+      - ticker: "SAS"
+        aliases: ["SAS", "SASCO"]
+      - ticker: "VJC"
+        aliases: ["VJC", "Vietjet"]
+      - ticker: "HVN"
+        aliases: ["HVN", "Vietnam Airlines"]
+    catalyst_boosts:
+      - keywords: ["sản lượng hàng hóa", "cargo tonnage", "hàng quốc tế", "giá cước vận tải hàng không", "nhà ga hàng hóa", "nhà ga T3", "Jet A1", "cổ tức tiền mặt", "GDKHQ"]
+        bonus: 35
+        tag: "CORE_CARGO_DRIVER"
+    noise_penalties:
+      - keywords: ["vé máy bay 0 đồng", "khuyến mãi vé bay", "mở đường bay du lịch", "hành khách nội địa"]
+        penalty: -50
+        reason: "Chống nhiễu vận tải hành khách cho nhóm Cargo thuần túy"
+
+  CORE_HYDROPOWER:
+    description: "Thủy điện cốt lõi (3 mã)"
+    base_weight: 45
+    entities:
+      - ticker: "SHP"
+        aliases: ["SHP", "Thủy điện Miền Nam", "Đa M'bri"]
+      - ticker: "CHP"
+        aliases: ["CHP", "Thủy điện Miền Trung", "A Lưới"]
+      - ticker: "GHC"
+        aliases: ["GHC", "Thủy điện Gia Lai"]
+    catalyst_boosts:
+      - keywords: ["lưu lượng nước về hồ", "mực nước hồ", "NSMO", "CGM", "La Nina", "El Nino", "sản lượng điện", "cổ tức tiền mặt", "GDKHQ"]
+        bonus: 35
+        tag: "HYDROLOGY_DISPATCH_ACTUAL"
+
+  # ============================================================================
+  # KHỐI 2: CRYPTO & DEFI (5 TÀI SẢN CỐT LÕI)
+  # ============================================================================
+  CRYPTO_CORE_PORTFOLIO:
+    description: "Danh mục Crypto & DeFi (BTC, AAVE, OKB, OKSOL, 2Z)"
+    base_weight: 45
+    entities:
+      - ticker: "BTC"
+        aliases: ["BTC", "Bitcoin", "Spot Bitcoin ETF"]
+      - ticker: "AAVE"
+        aliases: ["AAVE", "Aave", "GHO", "Umbrella"]
+      - ticker: "OKB"
+        aliases: ["OKB", "OKX burn", "X Layer"]
+      - ticker: "OKSOL"
+        aliases: ["OKSOL", "OKX Staked SOL", "Solana liquid staking"]
+      - ticker: "2Z"
+        aliases: ["2Z", "DoubleZero"]
+    catalyst_boosts:
+      - keywords: ["ETF inflow", "ETF outflow", "open interest", "funding rate", "liquidation", "FOMC", "CPI", "fee switch", "governance proposal", "token burn", "token unlock"]
+        bonus: 35
+        tag: "ONCHAIN_OR_MACRO_CATALYST"
+
+  # ============================================================================
+  # KHỐI 3: 9 NHÓM NGÀNH MỞ RỘNG (~98 MÃ — EXCEPTION-BASED TRIAGE P0/P1)
+  # ============================================================================
+  BANKING_SECTOR:
+    description: "Ngân hàng (13 mã)"
+    base_weight: 40
+    entities:
+      - { ticker: "VCB", aliases: ["VCB", "Vietcombank"] }
+      - { ticker: "BID", aliases: ["BID", "BIDV"] }
+      - { ticker: "CTG", aliases: ["CTG", "VietinBank"] }
+      - { ticker: "TCB", aliases: ["TCB", "Techcombank"] }
+      - { ticker: "MBB", aliases: ["MBB", "MBBank"] }
+      - { ticker: "ACB", aliases: ["ACB", "Ngân hàng Á Châu"] }
+      - { ticker: "VPB", aliases: ["VPB", "VPBank"] }
+      - { ticker: "STB", aliases: ["STB", "Sacombank"] }
+      - { ticker: "LPB", aliases: ["LPB", "LPBank"] }
+      - { ticker: "VIB", aliases: ["VIB", "Ngân hàng Quốc Tế"] }
+      - { ticker: "SSB", aliases: ["SSB", "SeABank"] }
+      - { ticker: "NVB", aliases: ["NVB", "NCB"] }
+      - { ticker: "ABB", aliases: ["ABB", "ABBank"] }
+    catalyst_boosts:
+      - keywords: ["room tín dụng", "tăng trưởng tín dụng", "NIM", "nợ xấu", "NPL", "tăng vốn điều lệ", "CASA", "trích lập dự phòng"]
+        bonus: 35
+        tag: "BANK_CORE_DRIVER"
+    noise_penalties:
+      - keywords: ["khuyến mãi mở thẻ", "ưu đãi hoàn tiền"]
+        penalty: -45
+
+  GELEX_ECOSYSTEM:
+    description: "Hệ sinh thái Gelex & Hạ tầng/Cảng biển liên quan (14 mã)"
+    base_weight: 40
+    entities:
+      - { ticker: "GEX", aliases: ["GEX", "GELEX"] }
+      - { ticker: "GEE", aliases: ["GEE", "Điện lực GELEX"] }
+      - { ticker: "GEL", aliases: ["GEL", "Hạ tầng GELEX"] }
+      - { ticker: "CAV", aliases: ["CAV", "CADIVI"] }
+      - { ticker: "THI", aliases: ["THI", "THIBIDI"] }
+      - { ticker: "VGC", aliases: ["VGC", "Viglacera"], cross_tags: ["INDUSTRIAL_PARK_FDI"] }
+      - { ticker: "IDC", aliases: ["IDC", "IDICO"] }
+      - { ticker: "PXL", aliases: ["PXL", "IDICO Long Sơn"] }
+      - { ticker: "EIB", aliases: ["EIB", "Eximbank"] }
+      - { ticker: "VIX", aliases: ["VIX", "Chứng khoán VIX"] }
+      - { ticker: "HAH", aliases: ["HAH", "Xếp dỡ Hải An"] }
+      - { ticker: "VSC", aliases: ["VSC", "Viconship"] }
+      - { ticker: "MHC", aliases: ["MHC", "Hàng hải Hà Nội"] }
+      - { ticker: "S99", aliases: ["S99", "SCI"] }
+    catalyst_boosts:
+      - keywords: ["thoái vốn", "M&A", "tái cấu trúc", "đường dây 500kV", "quy hoạch điện VIII", "giá cước container", "phát hành thêm"]
+        bonus: 35
+        tag: "GELEX_GROUP_CATALYST"
+
+  EXTENDED_HYDROPOWER:
+    description: "Thủy điện mở rộng (12 mã bổ sung)"
+    base_weight: 40
+    entities:
+      - { ticker: "TBC", aliases: ["TBC", "Thủy điện Thác Bà"] }
+      - { ticker: "VSH", aliases: ["VSH", "Vĩnh Sơn - Sông Hinh"] }
+      - { ticker: "TMP", aliases: ["TMP", "Thủy điện Thác Mơ"] }
+      - { ticker: "AVC", aliases: ["AVC", "Thủy điện A Vương"] }
+      - { ticker: "DRL", aliases: ["DRL", "Đrây H'Linh"] }
+      - { ticker: "HNA", aliases: ["HNA", "Thủy điện Hủa Na"] }
+      - { ticker: "NTH", aliases: ["NTH", "Thủy điện Nước Trong"] }
+      - { ticker: "S4A", aliases: ["S4A", "Sê San 4A"] }
+      - { ticker: "DNH", aliases: ["DNH", "Đa Nhim - Hàm Thuận - Đa Mi"] }
+      - { ticker: "ISH", aliases: ["ISH", "Srok Phu Miêng"] }
+      - { ticker: "QPH", aliases: ["QPH", "Thủy điện Quế Phong"] }
+      - { ticker: "TDB", aliases: ["TDB", "Thủy điện Định Bình"] }
+    catalyst_boosts:
+      - keywords: ["lưu lượng nước về hồ", "mực nước hồ", "NSMO", "CGM", "cổ tức tiền mặt", "GDKHQ"]
+        bonus: 35
+        tag: "HYDROLOGY_OR_DISPATCH"
+
+  THERMAL_AND_MIXED_POWER:
+    description: "Nhiệt điện & Điện đa ngành (11 mã)"
+    base_weight: 40
+    entities:
+      - { ticker: "POW", aliases: ["POW", "PV Power", "Nhơn Trạch 3", "Nhơn Trạch 4"] }
+      - { ticker: "NT2", aliases: ["NT2", "Nhơn Trạch 2"] }
+      - { ticker: "PPC", aliases: ["PPC", "Nhiệt điện Phả Lại"] }
+      - { ticker: "HND", aliases: ["HND", "Nhiệt điện Hải Phòng"] }
+      - { ticker: "BTP", aliases: ["BTP", "Nhiệt điện Bà Rịa"] }
+      - { ticker: "PGV", aliases: ["PGV", "EVNGENCO3"] }
+      - { ticker: "NBP", aliases: ["NBP", "Nhiệt điện Ninh Bình"] }
+      - { ticker: "REE", aliases: ["REE", "Cơ Điện Lạnh"] }
+      - { ticker: "NED", aliases: ["NED", "Điện Tây Bắc"] }
+      - { ticker: "SEB", aliases: ["SEB", "Phát triển Điện miền Trung"] }
+      - { ticker: "PIC", aliases: ["PIC", "Đầu tư Điện lực 3"] }
+    catalyst_boosts:
+      - keywords: ["giá khí", "LNG", "giá than", "Qc", "sản lượng hợp đồng", "chênh lệch tỷ giá", "NSMO", "đại tu tổ máy"]
+        bonus: 35
+        tag: "THERMAL_DISPATCH_AND_FUEL"
+
+  VINGROUP_ECOSYSTEM:
+    description: "Hệ sinh thái Vingroup (3 mã)"
+    base_weight: 40
+    entities:
+      - { ticker: "VIC", aliases: ["VIC", "Vingroup", "VinFast"] }
+      - { ticker: "VHM", aliases: ["VHM", "Vinhomes"] }
+      - { ticker: "VRE", aliases: ["VRE", "Vincom Retail"] }
+    catalyst_boosts:
+      - keywords: ["mở bán đại dự án", "doanh số bán hàng", "presales", "trái phiếu quốc tế", "bàn giao", "giao xe"]
+        bonus: 35
+        tag: "VIN_CORE_CATALYST"
+
+  TECH_AND_TELECOM:
+    description: "Công nghệ & Viễn thông (9 mã)"
+    base_weight: 40
+    entities:
+      - { ticker: "FPT", aliases: ["FPT", "Tập đoàn FPT"] }
+      - { ticker: "FOX", aliases: ["FOX", "FPT Telecom"] }
+      - { ticker: "FOC", aliases: ["FOC", "FPT Online"] }
+      - { ticker: "VGI", aliases: ["VGI", "Viettel Global"] }
+      - { ticker: "CTR", aliases: ["CTR", "Viettel Construction"] }
+      - { ticker: "VTP", aliases: ["VTP", "Viettel Post"] }
+      - { ticker: "VTK", aliases: ["VTK", "Tư vấn Thiết kế Viettel"] }
+      - { ticker: "CMG", aliases: ["CMG", "Tập đoàn CMC"] }
+      - { ticker: "ELC", aliases: ["ELC", "Elcom"] }
+    catalyst_boosts:
+      - keywords: ["AI Factory", "trung tâm dữ liệu", "data center", "trạm BTS", "5G", "thị trường nước ngoài", "hợp đồng ký mới", "bán dẫn"]
+        bonus: 35
+        tag: "TECH_INFRA_AND_BACKLOG"
+
+  CONSUMER_FOOD_AND_TEXTILE:
+    description: "Thực phẩm, Thủy sản, Dệt may & Đa ngành (11 mã)"
+    base_weight: 40
+    entities:
+      - { ticker: "VNM", aliases: ["VNM", "Vinamilk"] }
+      - { ticker: "MSN", aliases: ["MSN", "Masan", "WinCommerce"] }
+      - { ticker: "MCH", aliases: ["MCH", "Masan Consumer"] }
+      - { ticker: "VHC", aliases: ["VHC", "Vĩnh Hoàn"] }
+      - { ticker: "ANV", aliases: ["ANV", "Thủy sản Nam Việt"] }
+      - { ticker: "HPA", aliases: ["HPA", "Nông nghiệp Hòa Phát"] }
+      - { ticker: "CBS", aliases: ["CBS", "Mía đường Cao Bằng"] }
+      - { ticker: "MSH", aliases: ["MSH", "May Sông Hồng"] }
+      - { ticker: "TVT", aliases: ["TVT", "Dệt may Việt Thắng"] }
+      - { ticker: "HTG", aliases: ["HTG", "Dệt may Hòa Thọ"] }
+      - { ticker: "M10", aliases: ["M10", "May 10"] }
+    catalyst_boosts:
+      - keywords: ["giá cá tra", "xuất khẩu thủy sản", "thuế chống bán phá giá", "POR", "giá heo hơi", "đơn hàng xuất khẩu", "niêm yết HOSE", "cổ tức tiền mặt"]
+        bonus: 35
+        tag: "EXPORT_AND_COMMODITY_MARGIN"
+
+  TAN_CANG_LOGISTICS:
+    description: "Hệ sinh thái Tân Cảng Sài Gòn (5 mã)"
+    base_weight: 40
+    entities:
+      - { ticker: "TOS", aliases: ["TOS", "Dịch vụ Biển Tân Cảng"] }
+      - { ticker: "TCL", aliases: ["TCL", "Xếp dỡ Tân Cảng", "Cát Lái"] }
+      - { ticker: "TCW", aliases: ["TCW", "Kho vận Tân Cảng"] }
+      - { ticker: "ILB", aliases: ["ILB", "Tân Cảng - Long Bình"] }
+      - { ticker: "IST", aliases: ["IST", "Tân Cảng Sóng Thần"] }
+    catalyst_boosts:
+      - keywords: ["sản lượng thông qua cảng", "TEU", "tàu dịch vụ dầu khí", "giá thuê tàu", "ICD", "Cát Lái", "Cái Mép", "cổ tức tiền mặt"]
+        bonus: 35
+        tag: "PORT_AND_OFFSHORE_LOGISTICS"
+
+  OIL_GAS_AND_FERTILIZER:
+    description: "Dầu khí & Phân bón Hóa dầu (9 mã)"
+    base_weight: 40
+    entities:
+      - { ticker: "GAS", aliases: ["GAS", "PV GAS"] }
+      - { ticker: "BSR", aliases: ["BSR", "Lọc hóa dầu Bình Sơn", "Dung Quất"] }
+      - { ticker: "PVD", aliases: ["PVD", "PV Drilling"] }
+      - { ticker: "PVS", aliases: ["PVS", "PTSC"] }
+      - { ticker: "DPM", aliases: ["DPM", "Đạm Phú Mỹ"] }
+      - { ticker: "DCM", aliases: ["DCM", "Đạm Cà Mau"] }
+      - { ticker: "POS", aliases: ["POS", "Công trình Dầu khí biển"] }
+      - { ticker: "GSP", aliases: ["GSP", "Vận tải Sản phẩm Khí Quốc tế"] }
+      - { ticker: "ICN", aliases: ["ICN", "Xây dựng Dầu khí IDICO"] }
+    catalyst_boosts:
+      - keywords: ["Lô B - Ô Môn", "Lạc Đà Vàng", "giá thuê giàn khoan", "day rate", "crack spread", "giá dầu Brent", "giá phân ure", "điện gió ngoài khơi", "EPC"]
+        bonus: 35
+        tag: "OIL_GAS_PROJECT_AND_SPREAD"
+
+  CHEMICALS_MINING_AND_TIRES:
+    description: "Hóa chất, Khoáng sản & Săm lốp (9 mã)"
+    base_weight: 40
+    entities:
+      - { ticker: "DGC", aliases: ["DGC", "Hóa chất Đức Giang"] }
+      - { ticker: "PAT", aliases: ["PAT", "Phốt pho Apatit"] }
+      - { ticker: "CSV", aliases: ["CSV", "Hóa chất Cơ bản Miền Nam"] }
+      - { ticker: "BFC", aliases: ["BFC", "Phân bón Bình Điền"] }
+      - { ticker: "HVT", aliases: ["HVT", "Hóa chất Việt Trì"] }
+      - { ticker: "HGM", aliases: ["HGM", "Khoáng sản Hà Giang", "Antimon"] }
+      - { ticker: "MSR", aliases: ["MSR", "Masan High-Tech Materials", "Vonfram", "Núi Pháo"] }
+      - { ticker: "DRC", aliases: ["DRC", "Cao su Đà Nẵng"] }
+      - { ticker: "CSM", aliases: ["CSM", "Casumina"] }
+    catalyst_boosts:
+      - keywords: ["giá phốt pho vàng", "P4", "giá xút NaOH", "giá vonfram", "giá antimon", "giá cao su tự nhiên", "lốp radial", "xuất khẩu lốp xe", "bán dẫn"]
+        bonus: 35
+        tag: "COMMODITY_PRICE_AND_TECH_MATERIALS"

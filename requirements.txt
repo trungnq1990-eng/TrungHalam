@@ -1,0 +1,15 @@
+a2a-sdk>=0.2.5
+genkit>=0.13.0
+mcp[cli]>=1.6.0
+starlette>=0.45.0
+uvicorn[standard]>=0.34.0
+httpx>=0.28.0
+PyJWT[crypto]>=2.10.0
+cryptography>=44.0.0
+redis>=5.2.0
+pydantic>=2.10.0
+PyYAML>=6.0.2
+feedparser>=6.0.11
+google-auth>=2.38.0
+google-cloud-modelarmor>=0.1.0
+gspread>=6.1.4
