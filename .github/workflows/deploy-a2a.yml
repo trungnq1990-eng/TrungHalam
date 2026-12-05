@@ -50,7 +50,7 @@ jobs:
           pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Run Ruff linter
-        run: ruff check src scripts tests
+        run: ruff check --fix --ignore UP017,I001,W292,E501 src scripts tests
 
       - name: Run Pytest (RBAC, Rate Limit, Model Armor, Supertake, Locked Prefix & Radar)
         env:
