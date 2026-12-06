@@ -402,9 +402,11 @@ def create_app():
     )
     a2a_app = A2AStarletteApplication(agent_card=agent_card, http_handler=request_handler).build()
 
-    @a2a_app.route("/healthz")
-    async def healthz(request: Request):
-        return JSONResponse({"status": "ok", "prefix_hash": LOCKED_PREFIX_HASH})
+    async def healthz(request: Request) -> JSONResponse:
+        return JSONResponse({"status": "ok"})
+
+    a2a_app.add_route("/healthz", healthz, methods=["GET"])
+    
 
     a2a_app.add_middleware(RateLimitMiddleware)
     a2a_app.add_middleware(JWTAuthMiddleware)
