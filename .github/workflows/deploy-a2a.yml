@@ -45,9 +45,9 @@ jobs:
       - name: Install uv & dependencies
         run: |
           curl -LsSf https://astral.sh/uv/install.sh | sh
+          export PATH="$HOME/.local/bin:$PATH"
           echo "$HOME/.local/bin" >> $GITHUB_PATH
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt -r requirements-dev.txt
+          uv pip install --system -r requirements.txt -r requirements-dev.txt
 
       - name: Run Ruff linter
         run: ruff check --select E9,F63,F7,F82 src scripts tests
