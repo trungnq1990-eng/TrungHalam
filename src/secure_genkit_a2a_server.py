@@ -62,6 +62,7 @@ Phân tích tác động theo đúng 4 vai trò: (1) Direct Beneficiary, (2) Vol
 ### IV. QUY TẮC SUPER TAKE (HEALTH SCORE & TIME-DECAY)
 - `Health_Score = round(Pillar_1 * 0.5 + Pillar_2 * 0.3 + Pillar_3 * 0.2)`.
 - Cảnh báo `STALE_REVIEW` nếu `Days_Since_Verify > 45` và `CRITICAL_STALE` nếu `> 60`.
+- Mọi phân tích định lượng đều phải kèm mốc thời gian cập nhật (UTC+7) và trạng thái kiểm chứng nguồn dữ liệu gốc.
 """.strip()
 
 LOCKED_PREFIX_HASH = hashlib.sha256(LOCKED_SYSTEM_PREFIX.encode("utf-8")).hexdigest()[:12]
