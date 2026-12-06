@@ -1,4 +1,4 @@
-a2a-sdk>=0.2.5
+a2a-sdk[http-server]>=0.2.5,<0.3.0
 genkit>=0.13.0
 mcp[cli]>=1.6.0,<2.0.0
 starlette>=0.45.0

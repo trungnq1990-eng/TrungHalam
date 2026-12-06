@@ -15,7 +15,10 @@ import jwt
 import redis.asyncio as redis
 import uvicorn
 from a2a.server.agent_execution import AgentExecutor, RequestContext
-from a2a.server.apps import A2AStarletteApplication
+try:
+    from a2a.server.apps import A2AStarletteApplication
+except ImportError:
+    from a2a.server.apps.jsonrpc import A2AStarletteApplication
 from a2a.server.events import EventQueue
 from a2a.server.request_handlers import DefaultRequestHandler
 from a2a.server.tasks import InMemoryTaskStore
